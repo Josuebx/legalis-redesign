@@ -1,0 +1,248 @@
+---
+import Logo from './Logo.astro';
+import Arrow from './Arrow.astro';
+import Isotipo from './Isotipo.astro';
+import { privatGroups, privatAreas, bedriftAreas, contact } from '../data/site.js';
+const { current = '' } = Astro.props;
+const byGroup = privatGroups.map((g) => ({ ...g, items: privatAreas.filter((a) => a.group === g.id) }));
+---
+<header class="hdr" data-hdr>
+  <div class="hdr__bar wrap">
+    <a href="/" class="hdr__logo" aria-label="Legalis – til forsiden"><Logo height={26} /></a>
+
+    <nav class="nav" aria-label="Hovedmeny">
+      <ul class="nav__list">
+        <li class="nav__item has-menu" data-menu>
+          <button class:list={['nav__link', { 'is-current': current === 'privat' }]} aria-expanded="false" aria-controls="mm-privat">
+            Privat <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mega" id="mm-privat">
+            <div class="mega__inner wrap">
+              <div class="mega__intro">
+                <span class="eyebrow">Privat</span>
+                <p class="mega__title">Advokattjenester for privatpersoner</p>
+                <p class="mega__text">16 rettsområder – fra arv og familie til bolig, arbeid og utlendingsrett.</p>
+                <a class="link" href="/kompetanse/privat">Se alle rettsområder <Arrow /></a>
+                <Isotipo class="mega__iso" />
+              </div>
+              <div class="mega__cols">
+                {byGroup.map((g) => (
+                  <div class="mega__group">
+                    <p class="mega__gl">{g.label}</p>
+                    <ul>
+                      {g.items.map((a) => (
+                        <li><a href={`/kompetanse/privat#${a.slug}`}>{a.title}</a></li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav__item has-menu" data-menu>
+          <button class="nav__link" aria-expanded="false" aria-controls="mm-bedrift">
+            Bedrift <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+          <div class="mega" id="mm-bedrift">
+            <div class="mega__inner wrap">
+              <div class="mega__intro">
+                <span class="eyebrow">Bedrift</span>
+                <p class="mega__title">Advokattjenester for bedrifter</p>
+                <p class="mega__text">Rask og effektiv bistand til små og mellomstore bedrifter.</p>
+                <a class="link">Se alle rettsområder <Arrow /></a>
+                <Isotipo class="mega__iso" />
+              </div>
+              <div class="mega__cols mega__cols--two">
+                <div class="mega__group">
+                  <p class="mega__gl">Rettsområder</p>
+                  <ul class="mega__split">
+                    {bedriftAreas.map((t) => <li><a>{t}</a></li>)}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="nav__item"><a class:list={['nav__link', { 'is-current': current === 'priser' }]} href="/vare-priser-og-tjenester">Tjenester og priser</a></li>
+        <li class="nav__item"><a class="nav__link">Ansatte</a></li>
+        <li class="nav__item"><a class="nav__link">Artikler</a></li>
+        <li class="nav__item"><a class="nav__link">Om Legalis</a></li>
+      </ul>
+    </nav>
+
+    <div class="hdr__actions">
+      <a class="hdr__phone" href={contact.phoneHref}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 2.8 8.4 6c.3.5.2 1.1-.2 1.5l-1.3 1.2a10 10 0 0 0 4.4 4.4l1.2-1.3c.4-.4 1-.5 1.5-.2l3.2 1.8c.5.3.7.9.5 1.4l-.7 1.7c-.3.8-1.2 1.3-2 1.1A14.5 14.5 0 0 1 2.4 6.1c-.2-.8.3-1.7 1.1-2l1.7-.7c.5-.2 1.1 0 1.4.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        <span>{contact.phone.replace('+47 ', '')}</span>
+      </a>
+      <button class="hdr__icon" aria-label="Søk"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13.3 13.3 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <a class="btn hdr__cta">Kontakt oss</a>
+      <button class="hdr__burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="mob" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+
+  <div class="mob" id="mob" data-mob hidden>
+    <div class="wrap mob__inner">
+      <details class="mob__acc">
+        <summary>Privat <span class="mob__plus" aria-hidden="true"></span></summary>
+        <div class="mob__panel">
+          <a class="mob__all" href="/kompetanse/privat">Se alle rettsområder <Arrow /></a>
+          {byGroup.map((g) => (
+            <div class="mob__grp">
+              <p>{g.label}</p>
+              {g.items.map((a) => <a href={`/kompetanse/privat#${a.slug}`}>{a.title}</a>)}
+            </div>
+          ))}
+        </div>
+      </details>
+      <details class="mob__acc">
+        <summary>Bedrift <span class="mob__plus" aria-hidden="true"></span></summary>
+        <div class="mob__panel">
+          <div class="mob__grp">{bedriftAreas.map((t) => <a>{t}</a>)}</div>
+        </div>
+      </details>
+      <a class="mob__link" href="/vare-priser-og-tjenester">Tjenester og priser</a>
+      <a class="mob__link">Ansatte</a>
+      <a class="mob__link">Artikler</a>
+      <a class="mob__link">Om Legalis</a>
+      <div class="mob__foot">
+        <a class="btn" href={contact.phoneHref}>Ring {contact.phone}</a>
+        <a class="btn btn--ghost" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    </div>
+  </div>
+  <div class="hdr__scrim" data-scrim></div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
+  .hdr.is-scrolled { border-bottom-color: var(--line); background: rgba(255,255,255,.97); }
+  .hdr__bar { height: var(--header-h); display: flex; align-items: center; gap: 28px; }
+  .hdr__logo { display: inline-flex; flex: none; transition: opacity .2s; }
+  .hdr__logo:hover { opacity: .75; }
+
+  .nav { flex: 1; display: flex; justify-content: center; }
+  .nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
+  .nav__link {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px;
+    font-family: var(--sans); font-size: 15.5px; font-weight: 500; color: var(--ink); text-decoration: none; background: none; border: 0; cursor: pointer;
+    transition: background .25s var(--ease), color .25s;
+  }
+  .nav__link:not([href]):not(button) { cursor: default; }
+  .nav__link:hover, .has-menu.is-open > .nav__link { background: var(--mist-100); }
+  .nav__link.is-current::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 1.5px; background: var(--teal); border-radius: 2px; }
+  .chev { width: 12px; height: 12px; transition: transform .3s var(--ease); }
+  .has-menu.is-open .chev { transform: rotate(180deg); }
+
+  .mega {
+    position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    box-shadow: 0 30px 60px -30px rgba(16,36,40,.25);
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .28s var(--ease), transform .28s var(--ease), visibility 0s .28s;
+  }
+  .has-menu.is-open .mega { opacity: 1; visibility: visible; transform: none; transition: opacity .28s var(--ease), transform .28s var(--ease), visibility 0s; }
+  .mega__inner { display: grid; grid-template-columns: 320px 1fr; gap: 56px; padding-block: 40px 48px; }
+  .mega__intro { position: relative; display: grid; align-content: start; gap: 14px; padding: 28px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); overflow: hidden; }
+  .mega__title { font-family: var(--sans); font-size: 24px; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; position: relative; }
+  .mega__text { color: var(--muted); font-size: 15.5px; position: relative; max-width: 26ch; }
+  .mega__intro .link { position: relative; margin-top: 6px; }
+  .mega__intro .link:not([href]) { cursor: default; }
+  .mega__iso { position: absolute; right: 26px; bottom: 26px; width: 30px; color: var(--mist); }
+  .mega__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; align-content: start; }
+  .mega__cols--two { grid-template-columns: 1fr; }
+  .mega__gl { font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-500); margin-bottom: 10px; }
+  .mega__group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .mega__split { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; max-width: 640px; }
+  .mega__group a {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; margin-inline: -12px; border-radius: 10px;
+    font-family: var(--sans); font-size: 16px; color: var(--ink); text-decoration: none; transition: background .2s, color .2s, padding .3s var(--ease);
+  }
+  .mega__group a::after { content: '→'; font-size: 14px; color: var(--teal); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .3s var(--ease); }
+  .mega__group a:hover { background: var(--mist-100); }
+  .mega__group a:hover::after { opacity: 1; transform: none; }
+  .mega__group a:not([href]) { cursor: default; }
+
+  .hdr__actions { display: flex; align-items: center; gap: 10px; flex: none; }
+  .hdr__phone { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink); padding: 0 10px; height: 40px; border-radius: 999px; transition: background .25s; }
+  .hdr__phone svg { width: 17px; height: 17px; color: var(--teal); }
+  .hdr__phone:hover { background: var(--mist-100); }
+  .hdr__icon { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; transition: border-color .25s, background .25s; }
+  .hdr__icon svg { width: 18px; height: 18px; }
+  .hdr__icon:hover { border-color: var(--ink); }
+  .hdr__cta { height: 44px; padding: 0 20px; font-size: 15px; cursor: default; }
+  .hdr__burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; cursor: pointer; position: relative; }
+  .hdr__burger span { position: absolute; left: 13px; right: 13px; height: 1.6px; background: var(--ink); border-radius: 2px; transition: transform .3s var(--ease), top .3s var(--ease); }
+  .hdr__burger span:first-child { top: 17px; } .hdr__burger span:last-child { top: 25px; }
+  .hdr__burger[aria-expanded='true'] span:first-child { top: 21px; transform: rotate(45deg); }
+  .hdr__burger[aria-expanded='true'] span:last-child { top: 21px; transform: rotate(-45deg); }
+
+  .hdr__scrim { position: fixed; inset: var(--header-h) 0 0 0; background: rgba(16,36,40,.18); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: -1; }
+  .hdr.menu-open .hdr__scrim { opacity: 1; }
+
+  .mob { position: fixed; inset: var(--header-h) 0 0 0; background: #fff; overflow-y: auto; border-top: 1px solid var(--line); }
+  .mob__inner { padding-block: 12px 40px; display: grid; }
+  .mob__acc summary, .mob__link { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; list-style: none; cursor: pointer; }
+  .mob__acc summary::-webkit-details-marker { display: none; }
+  .mob__plus { position: relative; width: 16px; height: 16px; }
+  .mob__plus::before, .mob__plus::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 1.6px; background: var(--ink); transition: transform .3s var(--ease); }
+  .mob__plus::after { transform: rotate(90deg); }
+  .mob__acc[open] .mob__plus::after { transform: rotate(0); }
+  .mob__panel { padding: 8px 0 20px; display: grid; gap: 18px; border-bottom: 1px solid var(--line); }
+  .mob__all { font-family: var(--sans); font-weight: 500; color: var(--teal-800); display: inline-flex; gap: 8px; align-items: center; text-decoration: none; }
+  .mob__all :global(.arr) { width: 16px; height: 16px; }
+  .mob__grp { display: grid; gap: 4px; }
+  .mob__grp p { font-family: var(--sans); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-500); margin-bottom: 4px; }
+  .mob__grp a { font-family: var(--sans); font-size: 17px; color: var(--ink); text-decoration: none; padding: 6px 0; }
+  .mob__foot { display: grid; gap: 12px; margin-top: 28px; }
+  .mob__foot .btn { justify-content: center; }
+
+  @media (max-width: 1180px) {
+    .hdr__phone span { display: none; }
+    .nav__link { padding: 0 10px; font-size: 15px; }
+  }
+  @media (max-width: 1020px) {
+    .nav, .hdr__icon, .hdr__phone { display: none; }
+    .hdr__actions { margin-left: auto; }
+    .hdr__burger { display: block; }
+  }
+  @media (max-width: 520px) { .hdr__cta { display: none; } }
+</style>
+
+<script>
+  const hdr = document.querySelector('[data-hdr]');
+  const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 8);
+  onScroll(); addEventListener('scroll', onScroll, { passive: true });
+
+  const items = [...document.querySelectorAll('[data-menu]')];
+  let closeTimer;
+  const setOpen = (item, open) => {
+    item.classList.toggle('is-open', open);
+    item.querySelector('button')?.setAttribute('aria-expanded', String(open));
+    hdr?.classList.toggle('menu-open', items.some((i) => i.classList.contains('is-open')));
+  };
+  const closeAll = (except) => items.forEach((i) => i !== except && setOpen(i, false));
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  items.forEach((item) => {
+    const btn = item.querySelector('button');
+    btn?.addEventListener('click', () => { const o = !item.classList.contains('is-open'); closeAll(item); setOpen(item, o); });
+    item.addEventListener('mouseenter', () => { if (!fine.matches) return; clearTimeout(closeTimer); closeAll(item); setOpen(item, true); });
+    item.addEventListener('mouseleave', () => { if (!fine.matches) return; closeTimer = setTimeout(() => setOpen(item, false), 160); });
+    item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) setOpen(item, false); });
+  });
+  document.querySelector('[data-scrim]')?.addEventListener('click', () => closeAll());
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeAll(); toggleMob(false); } });
+  document.querySelectorAll('.mega a[href]').forEach((a) => a.addEventListener('click', () => closeAll()));
+
+  const burger = document.querySelector('[data-burger]');
+  const mob = document.querySelector('[data-mob]');
+  const toggleMob = (open) => {
+    if (!mob || !burger) return;
+    mob.hidden = !open; burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  burger?.addEventListener('click', () => toggleMob(mob?.hidden ?? false));
+  mob?.querySelectorAll('a[href]').forEach((a) => a.addEventListener('click', () => toggleMob(false)));
+</script>

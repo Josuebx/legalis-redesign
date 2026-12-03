@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import Isotipo from './Isotipo.astro';
+import { contact } from '../data/site.js';
+---
+<footer class="ftr">
+  <Isotipo class="ftr__iso" />
+  <div class="wrap ftr__in">
+    <div class="ftr__top">
+      <div class="ftr__brand">
+        <Logo color="#ffffff" height={30} />
+        <p>Vi sørger for at hele Norge har tilgang til en <em class="serif-em">god advokat</em>.</p>
+      </div>
+      <div class="ftr__cols">
+        <div><p class="ftr__h">Sentralbord</p><a href={contact.phoneHref}>{contact.phone.replace('+47 ', '')}</a></div>
+        <div><p class="ftr__h">E-post</p><a href={`mailto:${contact.email}`}>{contact.email}</a></div>
+        <div><p class="ftr__h">Besøksadresse</p>{contact.visit.map((l) => <span>{l}</span>)}</div>
+        <div><p class="ftr__h">Postadresse</p>{contact.post.map((l) => <span>{l}</span>)}</div>
+      </div>
+    </div>
+    <div class="ftr__mid">
+      <p class="ftr__h">Legalis på sosiale medier</p>
+      <div class="ftr__social"><a>LinkedIn</a><a>Facebook</a><a>Instagram</a></div>
+    </div>
+    <div class="ftr__bot">
+      <div class="ftr__legal"><a>Personvern</a><a>Standardvilkår</a><a>Bærekraft og samfunnsansvar</a></div>
+      <p>Org.nr {contact.orgnr} · © Legalis</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .ftr { position: relative; overflow: hidden; background: var(--ink); color: var(--mist-100); }
+  .ftr__iso { position: absolute; right: -40px; bottom: -70px; width: clamp(220px, 28vw, 400px); color: var(--teal-900); pointer-events: none; }
+  .ftr__in { position: relative; padding-block: 88px 36px; display: grid; gap: 56px; }
+  .ftr__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 56px; }
+  .ftr__brand { display: grid; gap: 22px; align-content: start; }
+  .ftr__brand p { font-family: var(--sans); font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; letter-spacing: -0.02em; color: #fff; max-width: 18ch; }
+  .ftr__brand em { color: var(--mist); }
+  .ftr__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .ftr__cols > div { display: grid; gap: 4px; align-content: start; font-size: 16px; }
+  .ftr__h { font-family: var(--sans); font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-400); margin-bottom: 8px; }
+  .ftr a { color: var(--mist-100); text-decoration: none; transition: color .2s; }
+  .ftr a[href]:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .ftr__social { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ftr__social a { font-family: var(--sans); font-size: 15px; padding: 9px 18px; border: 1px solid var(--line-dark); border-radius: 999px; cursor: default; transition: background .25s, color .25s, border-color .25s; }
+  .ftr__social a:hover { background: var(--mist); color: var(--ink); border-color: var(--mist); }
+  .ftr__bot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line-dark); font-family: var(--sans); font-size: 14px; color: var(--teal-400); }
+  .ftr__legal { display: flex; gap: 24px; flex-wrap: wrap; }
+  .ftr__legal a { cursor: default; } .ftr__legal a:hover { color: #fff; }
+  @media (max-width: 960px) { .ftr__top { grid-template-columns: 1fr; } .ftr__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

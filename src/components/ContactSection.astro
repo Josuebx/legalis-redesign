@@ -1,0 +1,130 @@
+---
+import Arrow from './Arrow.astro';
+import Isotipo from './Isotipo.astro';
+import { contact, privatAreas, bedriftAreas } from '../data/site.js';
+const { id = 'kontakt', title = 'Fortell oss kort hva saken gjelder', image = '/img/advokat-arbeid.jpg' } = Astro.props;
+---
+<section class="cs section" id={id}>
+  <div class="wrap cs__grid">
+    <div class="cs__side reveal">
+      <span class="eyebrow">Ta kontakt</span>
+      <h2 class="h-lg">{title}</h2>
+      <p class="lead">Vi gir deg en første vurdering og forteller deg hva som er den beste løsningen for deg og din sak.</p>
+      <ul class="cs__ways">
+        <li><a href={contact.phoneHref}><span>Ring sentralbordet</span><strong>{contact.phone}</strong><Arrow /></a></li>
+        <li><a href={`mailto:${contact.email}`}><span>Send e-post</span><strong>{contact.email}</strong><Arrow /></a></li>
+        <li><a href="https://advokatchatten.no" target="_blank" rel="noopener"><span>Gratis og uforpliktende</span><strong>Advokatchatten</strong><Arrow dir="up-right" /></a></li>
+      </ul>
+      <figure class="cs__img"><img src={image} alt="Advokat i Legalis i samtale med klient" loading="lazy" width="900" height="560" /></figure>
+    </div>
+
+    <form class="cs__form reveal" data-contact novalidate>
+      <Isotipo class="cs__iso" />
+      <div class="cs__row">
+        <div class="field"><label for={`${id}-navn`}>Navn *</label><input id={`${id}-navn`} name="navn" autocomplete="name" required /></div>
+        <div class="field"><label for={`${id}-tlf`}>Telefon</label><input id={`${id}-tlf`} name="telefon" type="tel" autocomplete="tel" /></div>
+      </div>
+      <div class="field"><label for={`${id}-epost`}>E-postadresse *</label><input id={`${id}-epost`} name="epost" type="email" autocomplete="email" required /></div>
+      <fieldset class="cs__who">
+        <legend>Gjelder det deg som</legend>
+        <label><input type="radio" name="klient" value="privat" checked /><span>Privatperson</span></label>
+        <label><input type="radio" name="klient" value="bedrift" /><span>Bedrift</span></label>
+      </fieldset>
+      <div class="field">
+        <label for={`${id}-omr`}>Rettsområde <span class="opt">(valgfritt)</span></label>
+        <div class="cs__select">
+          <select id={`${id}-omr`} name="rettsomrade" data-area>
+            <option value="">Vet ikke / annet</option>
+            <optgroup label="Privat" data-for="privat">{privatAreas.map((a) => <option value={a.title}>{a.title}</option>)}</optgroup>
+            <optgroup label="Bedrift" data-for="bedrift">{bedriftAreas.map((t) => <option value={t}>{t}</option>)}</optgroup>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for={`${id}-msg`}>Hva kan vi hjelpe deg med?</label><textarea id={`${id}-msg`} name="melding" placeholder="Beskriv situasjonen kort – du trenger ikke kunne de juridiske begrepene."></textarea></div>
+      <div class="cs__foot">
+        <button class="btn" type="submit">Send henvendelse <Arrow /></button>
+        <p class="cs__note">Helt uforpliktende. Advokatene våre har taushetsplikt.</p>
+      </div>
+      <div class="cs__ok" role="status" hidden>
+        <p class="h-sm">Takk! Henvendelsen er mottatt.</p>
+        <p>Dette er en designprototype – skjemaet sendes ikke.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .cs { background: var(--paper); border-top: 1px solid var(--line); }
+  .cs__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .cs__side { display: grid; gap: 22px; }
+  .cs__ways { list-style: none; margin: 10px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .cs__ways a { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; padding: 18px 4px; border-bottom: 1px solid var(--line); text-decoration: none; transition: padding .35s var(--ease), background .3s; }
+  .cs__ways span { font-family: var(--sans); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-500); grid-column: 1; }
+  .cs__ways strong { font-family: var(--sans); font-size: 21px; font-weight: 500; letter-spacing: -0.01em; grid-column: 1; }
+  .cs__ways :global(.arr) { grid-column: 2; grid-row: 1 / span 2; width: 22px; height: 22px; color: var(--teal); transition: transform .35s var(--ease); }
+  .cs__ways a:hover { padding-inline: 14px; background: #fff; }
+  .cs__ways a:hover :global(.arr) { transform: translateX(4px); }
+  .cs__img { margin: 10px 0 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; }
+  .cs__img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .cs__form { position: relative; overflow: hidden; display: grid; gap: 20px; padding: clamp(24px, 3.5vw, 44px); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 40px 80px -60px rgba(16,36,40,.35); }
+  .cs__iso { position: absolute; right: 26px; top: 24px; width: 22px; color: var(--mist); }
+  .cs__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .opt { color: var(--muted); font-weight: 400; }
+  .cs__who { border: 0; padding: 0; margin: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+  .cs__who legend { font-family: var(--sans); font-size: 14px; font-weight: 500; margin-bottom: 8px; padding: 0; }
+  .cs__who label { cursor: pointer; }
+  .cs__who input { position: absolute; opacity: 0; pointer-events: none; }
+  .cs__who span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); font-family: var(--sans); font-size: 15.5px; transition: all .25s var(--ease); }
+  .cs__who span::before { content: ''; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--teal-400); transition: all .25s; }
+  .cs__who label:hover span { border-color: var(--teal-400); }
+  .cs__who input:checked + span { background: var(--teal-800); border-color: var(--teal-800); color: #fff; }
+  .cs__who input:checked + span::before { border-color: #fff; background: var(--mist); box-shadow: inset 0 0 0 3px var(--teal-800); }
+  .cs__who input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .cs__select { position: relative; }
+  .cs__select::after { content: ''; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+  .cs__select select { appearance: none; -webkit-appearance: none; width: 100%; font-family: var(--serif); font-size: 17px; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 44px 14px 16px; cursor: pointer; transition: border-color .25s; }
+  .cs__select select:hover { border-color: var(--teal-400); }
+  .cs__select select:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 4px rgba(54,99,107,.12); }
+  .cs__foot { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 4px; }
+  .cs__note { font-size: 14.5px; color: var(--muted); }
+  .field.is-error input { border-color: #b3261e; }
+  .cs__ok { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; padding: 40px; background: #fff; }
+  .cs__ok[hidden] { display: none; }
+  .cs__ok p:last-child { color: var(--muted); }
+  @media (max-width: 960px) { .cs__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .cs__row { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact]').forEach((form) => {
+    const select = form.querySelector<HTMLSelectElement>('[data-area]');
+    const sync = () => {
+      const who = (form.querySelector<HTMLInputElement>('input[name=klient]:checked')?.value) || 'privat';
+      form.querySelectorAll<HTMLOptGroupElement>('optgroup').forEach((g) => {
+        const on = g.dataset.for === who; g.hidden = !on; g.disabled = !on;
+      });
+      if (select && select.selectedOptions[0]?.parentElement instanceof HTMLOptGroupElement && select.selectedOptions[0].parentElement.disabled) select.value = '';
+    };
+    form.querySelectorAll('input[name=klient]').forEach((r) => r.addEventListener('change', sync));
+    sync();
+
+    // Forhåndsutfyll rettsområde fra lenker (?omrade=… eller data-prefill)
+    const pre = new URLSearchParams(location.search).get('omrade');
+    if (pre && select) select.value = pre;
+    document.querySelectorAll<HTMLElement>('[data-prefill]').forEach((el) => el.addEventListener('click', () => {
+      if (select) { select.value = el.dataset.prefill || ''; }
+    }));
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll<HTMLInputElement>('input[required]').forEach((i) => {
+        const bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value));
+        i.closest('.field')?.classList.toggle('is-error', bad); if (bad) ok = false;
+      });
+      if (!ok) { form.querySelector<HTMLInputElement>('.is-error input')?.focus(); return; }
+      const done = form.querySelector<HTMLElement>('.cs__ok'); if (done) done.hidden = false;
+    });
+  });
+</script>

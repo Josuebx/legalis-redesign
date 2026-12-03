@@ -1,0 +1,274 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Isotipo from '../components/Isotipo.astro';
+import { prices, contact } from '../data/site.js';
+const partners = ['Fagforbund', 'Forsikringsselskaper', 'Banker', 'Boligbyggelag', 'Pasientforeninger'];
+const faq = [
+  { q: 'Hva avgjør prisen på advokattjenester?', a: 'Prisen på advokattjenester avhenger av advokatens erfaring og kompetanse. Timeprisene for advokatfullmektig, advokat og senioradvokat/partner finner du i oversikten over.' },
+  { q: 'Er prisene inkludert merverdiavgift?', a: 'Prisene for privatklienter er inkl. mva. Prisene for bedriftsklienter er eks. mva.' },
+  { q: 'Kan forsikringen min dekke advokatutgiftene?', a: 'Ja, ofte. Privatpersoner har i mange typer saker mulighet til å få dekket mesteparten av kostnaden til advokat fra sitt forsikringsselskap. Vi søker om rettshjelpsdekning for deg i saker der dette er aktuelt.' },
+  { q: 'Får jeg rabatt gjennom fagforbund eller forsikringsselskap?', a: 'Legalis samarbeider med flere fagforbund, forsikringsselskaper, banker, boligbyggelag og pasientforeninger, og tilbyr rabatterte priser til de som er kunder eller medlemmer her.' },
+  { q: 'Kan jeg få hjelp uten å betale noe?', a: 'Ja. I Advokatchatten får du gratis juridisk bistand og raske svar på dine spørsmål – helt uforpliktende.' },
+];
+---
+<Layout title="Våre priser og tjenester | Legalis" description="Se Legalis' timepriser for privatpersoner og bedrifter, digitale tjenester og hvordan du kan få dekket advokatutgiftene gjennom forsikring." current="priser">
+  <section class="ph">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Hjem</a><span>/</span><span aria-current="page">Tjenester og priser</span></nav>
+      <div class="ph__grid">
+        <div class="ph__copy">
+          <span class="eyebrow reveal">Tjenester og priser</span>
+          <h1 class="h-xl reveal">Åpne priser. <em class="serif-em">Ingen overraskelser.</em></h1>
+        </div>
+        <p class="lead reveal">Se våre timepriser for privatpersoner og bedrifter. Prisen på advokattjenester avhenger av advokatens erfaring og kompetanse – og du kan ofte få dekket store deler gjennom forsikringer du allerede har.</p>
+      </div>
+      <nav class="jump reveal" aria-label="På denne siden">
+        <a href="#digitale">Digitale tjenester</a><a href="#timepriser">Timepriser</a><a href="#dekning">Få dekket utgiftene</a><a href="#rabatt">Rabatter</a><a href="#sporsmal">Spørsmål og svar</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- DIGITALE TJENESTER -->
+  <section class="section section--tight" id="digitale">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Digitale tjenester</span><h2 class="h-lg">Start enkelt – <em class="serif-em">digitalt</em></h2></div>
+      <div class="dig">
+        <a class="dcard reveal" href="https://advokatchatten.no" target="_blank" rel="noopener">
+          <span class="dcard__price">Gratis</span>
+          <h3 class="h-sm">Chat på nett</h3>
+          <p>Gratis og uforpliktende. Raske svar på dine spørsmål fra Advokatchatten.</p>
+          <span class="dcard__go">Start chat <Arrow dir="up-right" /></span>
+        </a>
+        <a class="dcard reveal" href="https://kontrakt.legalis.no" target="_blank" rel="noopener">
+          <span class="dcard__price"><small>Fra</small> kr 1 320</span>
+          <h3 class="h-sm">Juridiske dokumenter</h3>
+          <p>Opprett fremtidsfullmakt, testament og samboerkontrakt digitalt.</p>
+          <span class="dcard__go">Lag dokument <Arrow dir="up-right" /></span>
+        </a>
+        <a class="dcard dcard--dark reveal" href="https://legalaitech.no" target="_blank" rel="noopener">
+          <Isotipo class="dcard__iso" />
+          <span class="dcard__price">Legal AI</span>
+          <h3 class="h-sm">Rimeligere advokatbistand</h3>
+          <p>Prøv LegalAI – for rimeligere advokatbistand.</p>
+          <span class="dcard__go">Gå til Legal AI <Arrow dir="up-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMEPRISER -->
+  <section class="section section--tight rates" id="timepriser">
+    <div class="wrap rates__grid">
+      <div class="rates__side reveal">
+        <span class="eyebrow">Advokatbistand</span>
+        <h2 class="h-lg">Ordinære <em class="serif-em">timepriser</em></h2>
+        <p class="lead">Velg om du er privatperson eller bedrift for å se prisene som gjelder deg.</p>
+        <div class="seg" role="tablist" aria-label="Velg klienttype">
+          <button role="tab" id="tab-privat" aria-selected="true" aria-controls="pane-privat" data-tab="privat">Privatklienter</button>
+          <button role="tab" id="tab-bedrift" aria-selected="false" aria-controls="pane-bedrift" data-tab="bedrift" tabindex="-1">Bedriftsklienter</button>
+          <span class="seg__pill" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="rates__table reveal">
+        {Object.entries(prices).map(([k, p]) => (
+          <div class="pane" id={`pane-${k}`} role="tabpanel" aria-labelledby={`tab-${k}`} hidden={k !== 'privat'}>
+            <ul>
+              {p.rows.map((r, i) => (
+                <li>
+                  <span class="pane__lvl">{'●'.repeat(i + 1)}<i>{'●'.repeat(2 - i)}</i></span>
+                  <span class="pane__role">{r.role}</span>
+                  <span class="pane__price">{r.price}<small> per time</small></span>
+                </li>
+              ))}
+            </ul>
+            <p class="pane__note">{p.note}</p>
+          </div>
+        ))}
+        <div class="rates__help">
+          <p><strong>Trenger du avklaring?</strong> Kontakt oss for å finne ut hva som er den beste løsningen for deg og din sak.</p>
+          <a class="btn" href={contact.phoneHref}>Ring {contact.phone.replace('+47 ', '')} <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEKNING -->
+  <section class="cover" id="dekning">
+    <Isotipo class="cover__iso" />
+    <div class="wrap cover__grid section">
+      <div class="reveal cover__copy">
+        <span class="eyebrow eyebrow--light">Få dekket utgiftene</span>
+        <h2 class="h-lg">Du kan ofte få dekket store deler av advokatutgiftene</h2>
+        <p>Privatpersoner har i mange typer saker mulighet til å få dekket mesteparten av kostnaden til advokat fra sitt forsikringsselskap – gjennom forsikringer du allerede har.</p>
+      </div>
+      <ol class="cover__steps reveal">
+        <li><span>01</span><h3>Ta kontakt med oss</h3><p>Fortell kort om saken din. Vi vurderer om rettshjelpsdekning er aktuelt.</p></li>
+        <li><span>02</span><h3>Vi søker om dekning</h3><p>Vi søker om rettshjelpsdekning hos forsikringsselskapet ditt for deg.</p></li>
+        <li><span>03</span><h3>Forsikringen tar mesteparten</h3><p>I mange typer saker kan du få dekket mesteparten av kostnaden til advokat.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- RABATT -->
+  <section class="section section--tight" id="rabatt">
+    <div class="wrap disc reveal">
+      <div>
+        <span class="eyebrow">Rabatterte priser</span>
+        <h2 class="h-md">Er du medlem eller kunde hos en av våre samarbeidspartnere?</h2>
+        <p>Våre priser er slik at folk med vanlig økonomi skal ha råd til å bruke advokat. Vi tilbyr rabatterte priser til medlemmer og kunder hos:</p>
+      </div>
+      <ul class="disc__list">{partners.map((p) => <li><Isotipo class="disc__iso" />{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tight faq" id="sporsmal">
+    <div class="wrap faq__grid">
+      <div class="reveal"><span class="eyebrow">Spørsmål og svar</span><h2 class="h-lg" style="margin-top:18px">Det folk ofte <em class="serif-em">lurer på</em></h2></div>
+      <div class="faq__list reveal">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}<span class="faq__pm" aria-hidden="true"></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap final__in reveal">
+      <h2 class="h-lg">Usikker på hva saken din vil <em class="serif-em">koste</em>?</h2>
+      <div class="final__ctas">
+        <a class="btn btn--light" href="/#kontakt">Send oss en henvendelse <Arrow /></a>
+        <a class="btn btn--outline-light" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ph { padding-block: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 40px); }
+  .ph__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .ph__copy { display: grid; gap: 22px; }
+  .ph h1 em { color: var(--teal); display: block; }
+  .jump { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .jump a { font-family: var(--sans); font-size: 15px; text-decoration: none; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); transition: background .25s, color .25s, border-color .25s; }
+  .jump a:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .head { display: grid; gap: 18px; margin-bottom: 40px; }
+  .head em { color: var(--teal); }
+  .dig { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .dcard { position: relative; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; padding: 30px; min-height: 300px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: #fff; text-decoration: none; transition: transform .35s var(--ease), border-color .3s, background .3s; }
+  .dcard__price { position: relative; font-family: var(--sans); font-size: clamp(30px, 3vw, 42px); font-weight: 500; letter-spacing: -0.03em; color: var(--teal-800); margin-bottom: 28px; }
+  .dcard__price small { font-size: 16px; letter-spacing: 0; color: var(--muted); }
+  .dcard p { color: var(--muted); font-size: 16px; position: relative; }
+  .dcard h3 { position: relative; }
+  .dcard__go { position: relative; display: flex; align-items: center; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-family: var(--sans); font-weight: 500; color: var(--teal-800); }
+  .dcard__go :global(.arr) { width: 16px; height: 16px; margin-left: auto; transition: transform .35s var(--ease); }
+  .dcard:hover { transform: translateY(-4px); border-color: var(--teal-400); background: var(--paper); }
+  .dcard:hover .dcard__go :global(.arr) { transform: translateX(3px) translateY(-3px); }
+  .dcard--dark { background: var(--teal-800); border-color: var(--teal-800); }
+  .dcard--dark .dcard__price, .dcard--dark h3, .dcard--dark .dcard__go { color: #fff; }
+  .dcard--dark p { color: var(--mist-100); } .dcard--dark .dcard__go { border-top-color: var(--line-dark); }
+  .dcard--dark:hover { background: var(--ink); border-color: var(--ink); }
+  .dcard :global(.dcard__iso) { position: absolute; right: 30px; top: 34px; width: 22px; color: var(--teal-400); }
+
+  .rates { background: var(--paper); border-block: 1px solid var(--line); }
+  .rates__grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .rates__side { display: grid; gap: 20px; justify-items: start; }
+  .rates__side em { color: var(--teal); }
+  .seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--line); margin-top: 8px; }
+  .seg button { position: relative; z-index: 1; height: 46px; padding: 0 22px; border: 0; background: none; border-radius: 999px; font-family: var(--sans); font-size: 15.5px; font-weight: 500; cursor: pointer; color: var(--muted); transition: color .3s; }
+  .seg button[aria-selected='true'] { color: #fff; }
+  .seg button:not([aria-selected='true']):hover { color: var(--ink); }
+  .seg__pill { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--teal-800); transition: transform .45s var(--ease); }
+  .seg[data-on='bedrift'] .seg__pill { transform: translateX(100%); }
+  .rates__table { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(20px, 3vw, 36px); }
+  .pane ul { list-style: none; margin: 0; padding: 0; }
+  .pane li { display: grid; grid-template-columns: 54px 1fr auto; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .pane li:first-child { padding-top: 4px; }
+  .pane__lvl { font-size: 9px; letter-spacing: 3px; color: var(--teal); }
+  .pane__lvl i { font-style: normal; color: var(--mist); }
+  .pane__role { font-family: var(--sans); font-size: 18px; font-weight: 500; }
+  .pane__price { font-family: var(--sans); font-size: clamp(22px, 2.3vw, 30px); font-weight: 500; letter-spacing: -0.02em; text-align: right; }
+  .pane__price small { display: block; font-size: 13.5px; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+  .pane__note { font-size: 14.5px; color: var(--muted); padding-top: 14px; }
+  .pane:not([hidden]) { animation: fade .45s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  .rates__help { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 24px; padding: 22px; border-radius: var(--radius); background: var(--mist-100); }
+  .rates__help p { font-size: 16px; max-width: 40ch; }
+
+  .cover { position: relative; overflow: hidden; background: var(--teal-800); color: var(--mist-100); scroll-margin-top: var(--header-h); }
+  .cover :global(.cover__iso) { position: absolute; left: 3%; bottom: -70px; width: clamp(180px, 20vw, 300px); color: var(--teal); opacity: .35; }
+  .cover__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .cover__copy { display: grid; gap: 22px; }
+  .cover h2 { color: #fff; }
+  .cover__copy p { max-width: 48ch; }
+  .cover__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line-dark); }
+  .cover__steps li { display: grid; grid-template-columns: 60px 1fr; gap: 6px 16px; padding: 26px 0; border-bottom: 1px solid var(--line-dark); }
+  .cover__steps span { grid-row: span 2; font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--mist); line-height: 1.1; }
+  .cover__steps h3 { color: #fff; font-size: 21px; letter-spacing: -0.01em; }
+  .cover__steps p { font-size: 16px; color: var(--mist-100); opacity: .85; }
+
+  .disc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .disc > div { display: grid; gap: 18px; }
+  .disc p { color: var(--muted); }
+  .disc__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .disc__list li { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--line); font-family: var(--sans); font-size: 17px; font-weight: 500; transition: background .3s, border-color .3s; }
+  .disc__list li:hover { background: var(--mist-100); border-color: var(--mist); }
+  .disc__list :global(.disc__iso) { width: 10px; flex: none; color: var(--teal); }
+
+  .faq { background: var(--paper); border-top: 1px solid var(--line); }
+  .faq__grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 5vw, 88px); }
+  .faq em { color: var(--teal); }
+  .faq__list { border-top: 1px solid var(--ink); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 24px 0; cursor: pointer; list-style: none; font-family: var(--sans); font-size: clamp(18px, 1.6vw, 21px); font-weight: 500; letter-spacing: -0.01em; transition: color .2s; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { color: var(--teal); }
+  .faq__pm { position: relative; flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #fff; transition: background .3s, border-color .3s; }
+  .faq__pm::before, .faq__pm::after { content: ''; position: absolute; left: 10px; right: 10px; top: 16px; height: 1.5px; background: var(--ink); transition: transform .3s var(--ease), background .3s; }
+  .faq__pm::after { transform: rotate(90deg); }
+  .faq details[open] .faq__pm { background: var(--teal-800); border-color: var(--teal-800); }
+  .faq details[open] .faq__pm::before, .faq details[open] .faq__pm::after { background: #fff; }
+  .faq details[open] .faq__pm::after { transform: rotate(0); }
+  .faq details p { padding: 0 60px 26px 0; color: var(--muted); }
+
+  .final { background: var(--ink); }
+  .final__in { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-block: clamp(64px, 8vw, 104px); }
+  .final h2 { color: #fff; max-width: 16ch; }
+  .final h2 em { color: var(--mist); }
+  .final__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 960px) {
+    .ph__grid, .rates__grid, .cover__grid, .disc, .faq__grid { grid-template-columns: 1fr; }
+    .dig { grid-template-columns: 1fr; }
+    .dcard { min-height: 0; }
+  }
+  @media (max-width: 560px) {
+    .pane li { grid-template-columns: 1fr auto; } .pane__lvl { display: none; }
+    .disc__list { grid-template-columns: 1fr; }
+    .seg button { padding: 0 14px; }
+    .faq details p { padding-right: 0; }
+  }
+</style>
+
+<script>
+  const seg = document.querySelector<HTMLElement>('.seg');
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const select = (t: HTMLButtonElement) => {
+    tabs.forEach((x) => {
+      const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      const pane = document.getElementById(`pane-${x.dataset.tab}`); if (pane) pane.hidden = !on;
+    });
+    if (seg) seg.dataset.on = t.dataset.tab;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length]; select(n); n.focus(); }
+    });
+  });
+</script>

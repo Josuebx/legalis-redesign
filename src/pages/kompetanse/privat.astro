@@ -1,0 +1,190 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Arrow from '../../components/Arrow.astro';
+import Isotipo from '../../components/Isotipo.astro';
+import ContactSection from '../../components/ContactSection.astro';
+import { privatGroups, privatAreas } from '../../data/site.js';
+const groups = privatGroups.map((g) => ({ ...g, items: privatAreas.filter((a) => a.group === g.id) }));
+let n = 0;
+---
+<Layout title="Advokattjenester for privatpersoner | Legalis" description="Advokatfirmaet Legalis hjelper privatpersoner med arv, familie, bolig, kjøp, arbeid, personskade, tvister, strafferett, skatt og utlendingsrett." current="privat">
+  <section class="ph">
+    <div class="wrap ph__grid">
+      <div class="ph__copy">
+        <nav class="crumbs" aria-label="Brødsmuler"><a href="/">Hjem</a><span>/</span><span>Kompetanse</span><span>/</span><span aria-current="page">Privat</span></nav>
+        <span class="eyebrow reveal">Kompetanse · Privat</span>
+        <h1 class="h-xl reveal">Advokattjenester for <em class="serif-em">privatpersoner</em></h1>
+        <p class="lead reveal">Finn rettsområdet som passer saken din. Usikker på hva saken gjelder? Beskriv den med egne ord – så finner vi riktig advokat for deg.</p>
+      </div>
+      <aside class="ph__help reveal">
+        <Isotipo class="ph__iso" />
+        <p class="ph__q">Usikker på hvor du skal starte?</p>
+        <p>Still spørsmålet ditt i Advokatchatten. Gratis juridisk bistand – helt uforpliktende.</p>
+        <a class="btn btn--light" href="https://advokatchatten.no" target="_blank" rel="noopener">Start chat <Arrow dir="up-right" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <div class="tools" data-tools>
+    <div class="wrap tools__in">
+      <div class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13.3 13.3 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <label class="sr-only" for="q">Søk etter rettsområde</label>
+        <input id="q" type="search" placeholder="Søk, f.eks. «testament», «NAV» eller «nabo»" autocomplete="off" data-q />
+      </div>
+      <div class="chips" role="group" aria-label="Filtrer etter kategori">
+        <button class="chip is-on" data-f="alle" aria-pressed="true">Alle <span>{privatAreas.length}</span></button>
+        {groups.map((g) => <button class="chip" data-f={g.id} aria-pressed="false">{g.label} <span>{g.items.length}</span></button>)}
+      </div>
+    </div>
+  </div>
+
+  <section class="areas">
+    <div class="wrap">
+      <p class="areas__count" aria-live="polite" data-count>Viser alle {privatAreas.length} rettsområder</p>
+      {groups.map((g) => (
+        <div class="grp" data-grp={g.id}>
+          <div class="grp__head"><h2 class="h-sm">{g.label}</h2><span>{g.items.length} {g.items.length === 1 ? 'område' : 'områder'}</span></div>
+          <div class="grp__grid">
+            {g.items.map((a) => { n++; return (
+              <article class="area reveal" id={a.slug} data-area data-text={`${a.title} ${a.text}`.toLowerCase()}>
+                <span class="area__n">{String(n).padStart(2, '0')}</span>
+                <h3>{a.title}</h3>
+                <p>{a.text}</p>
+                <div class="area__foot">
+                  <a class="area__more">Les mer</a>
+                  <a class="area__cta" href="#kontakt" data-prefill={a.title}>Få hjelp <Arrow /></a>
+                </div>
+              </article>
+            ); })}
+          </div>
+        </div>
+      ))}
+      <div class="empty" data-empty hidden>
+        <p class="h-sm">Vi fant ingen rettsområder som matcher søket ditt.</p>
+        <p>Prøv et annet ord – eller <a class="link" href="#kontakt">beskriv saken med egne ord <Arrow /></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band__in reveal">
+      <figure><img src="/img/advokat-portrett.jpg" alt="Advokat i Legalis" loading="lazy" width="1196" height="798" /></figure>
+      <div>
+        <span class="eyebrow">Priser og forsikring</span>
+        <h2 class="h-md">Advokat til en pris folk med vanlig økonomi har råd til</h2>
+        <p>Du kan ofte få dekket store deler av advokatutgiftene gjennom forsikringer du allerede har. Vi søker om rettshjelpsdekning for deg i saker der dette er aktuelt.</p>
+        <a class="link" href="/vare-priser-og-tjenester">Se priser og rettshjelpsdekning <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection title="Fortell oss om saken din" image="/img/mote.jpg" />
+</Layout>
+
+<style>
+  .ph { padding-block: clamp(32px, 4vw, 56px) clamp(40px, 5vw, 72px); }
+  .ph__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr); gap: clamp(32px, 5vw, 80px); align-items: end; }
+  .ph__copy { display: grid; gap: 22px; }
+  .ph__copy .crumbs { margin-bottom: 0; }
+  .ph h1 { max-width: 14ch; }
+  .ph h1 em { color: var(--teal); }
+  .ph__help { position: relative; overflow: hidden; display: grid; gap: 14px; justify-items: start; padding: 32px; border-radius: var(--radius-lg); background: var(--teal-800); color: var(--mist-100); }
+  .ph__help > * { position: relative; }
+  .ph__q { font-family: var(--sans); font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; color: #fff; max-width: 14ch; }
+  .ph__help p:not(.ph__q) { font-size: 16px; }
+  .ph__help .btn { margin-top: 6px; }
+  .ph :global(.ph__iso) { position: absolute !important; right: -10px; top: -30px; width: 110px; color: var(--teal-900); }
+
+  .tools { position: sticky; top: var(--header-h); z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-block: 1px solid var(--line); }
+  .tools__in { display: flex; align-items: center; gap: 16px; padding-block: 14px; }
+  .search { position: relative; flex: 0 0 300px; }
+  .search svg { position: absolute; left: 16px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--teal); }
+  .search input { width: 100%; height: 46px; padding: 0 16px 0 44px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); font-family: var(--sans); font-size: 15.5px; color: var(--ink); transition: border-color .25s, background .25s, box-shadow .25s; }
+  .search input:hover { border-color: var(--teal-400); }
+  .search input:focus { outline: none; border-color: var(--teal); background: #fff; box-shadow: 0 0 0 4px rgba(54,99,107,.12); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-family: var(--sans); font-size: 14.5px; cursor: pointer; transition: background .25s, border-color .25s, color .25s; }
+  .chip span { font-size: 12px; min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--mist-100); color: var(--teal-800); }
+  .chip:hover { border-color: var(--teal-400); }
+  .chip.is-on { background: var(--teal-800); border-color: var(--teal-800); color: #fff; }
+  .chip.is-on span { background: var(--teal); color: #fff; }
+
+  .areas { padding-block: 40px clamp(72px, 9vw, 120px); }
+  .areas__count { font-family: var(--sans); font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .grp { padding-top: 36px; }
+  .grp[hidden] { display: none; }
+  .grp__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--ink); }
+  .grp__head span { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  .grp__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .area { position: relative; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; padding: 26px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: #fff; scroll-margin-top: calc(var(--header-h) + 100px); transition: border-color .3s, background .3s, box-shadow .4s var(--ease); }
+  .area[hidden] { display: none; }
+  .area__n { font-family: var(--serif); font-style: italic; color: var(--teal-400); font-size: 18px; }
+  .area h3 { font-size: 23px; letter-spacing: -0.015em; line-height: 1.15; }
+  .area p { color: var(--muted); font-size: 16px; }
+  .area__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; margin-top: 8px; border-top: 1px solid var(--line); }
+  .area__more { white-space: nowrap; font-family: var(--sans); font-size: 14.5px; color: var(--muted); cursor: default; }
+  .area__cta { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 500; font-size: 14.5px; color: var(--teal-800); text-decoration: none; text-align: right; }
+  .area__cta :global(.arr) { width: 15px; height: 15px; flex: none; transition: transform .35s var(--ease); }
+  .area:hover { border-color: var(--teal-400); background: var(--paper); }
+  .area:hover .area__cta :global(.arr) { transform: translateX(4px); }
+  .area:target, .area.is-flash { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(54,99,107,.14); }
+
+  .empty { padding: 56px 0; display: grid; gap: 10px; }
+  .empty[hidden] { display: none; }
+  .empty p:last-child { color: var(--muted); }
+
+  .band { background: var(--mist-100); }
+  .band__in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(56px, 7vw, 96px); }
+  .band figure { margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 3 / 2; }
+  .band figure img { width: 100%; height: 100%; object-fit: cover; }
+  .band__in > div { display: grid; gap: 18px; justify-items: start; }
+  .band__in p { color: var(--muted); max-width: 52ch; }
+
+  @media (max-width: 1100px) { .grp__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) {
+    .ph__grid, .band__in { grid-template-columns: 1fr; }
+    .tools__in { flex-direction: column; align-items: stretch; gap: 10px; }
+    .search { flex: none; }
+  }
+  @media (max-width: 640px) { .grp__grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  const q = document.querySelector<HTMLInputElement>('[data-q]');
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-grp]')];
+  const count = document.querySelector<HTMLElement>('[data-count]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  let filter = 'alle';
+  const norm = (s: string) => s.toLowerCase().normalize('NFC').trim();
+  const apply = () => {
+    const term = norm(q?.value || '');
+    let shown = 0;
+    groups.forEach((g) => {
+      const inGroup = filter === 'alle' || g.dataset.grp === filter;
+      let any = false;
+      g.querySelectorAll<HTMLElement>('[data-area]').forEach((a) => {
+        const ok = inGroup && (!term || (a.dataset.text || '').includes(term));
+        a.hidden = !ok; if (ok) { any = true; shown++; a.classList.add('is-in'); }
+      });
+      g.hidden = !any;
+    });
+    if (empty) empty.hidden = shown > 0;
+    if (count) count.textContent = shown === 16 ? 'Viser alle 16 rettsområder' : `Viser ${shown} av 16 rettsområder`;
+  };
+  chips.forEach((c) => c.addEventListener('click', () => {
+    filter = c.dataset.f || 'alle';
+    chips.forEach((x) => { const on = x === c; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
+    apply();
+  }));
+  q?.addEventListener('input', apply);
+
+  // Marker området man kommer fra menyen
+  const flash = () => {
+    const el = location.hash && document.querySelector<HTMLElement>(location.hash);
+    if (el && el.matches('[data-area]')) { el.classList.add('is-in', 'is-flash'); setTimeout(() => el.classList.remove('is-flash'), 2200); }
+  };
+  addEventListener('hashchange', flash); flash();
+</script>

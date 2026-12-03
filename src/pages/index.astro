@@ -1,0 +1,364 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Arrow from '../components/Arrow.astro';
+import Isotipo from '../components/Isotipo.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { privatGroups, privatAreas, bedriftAreas, articles } from '../data/site.js';
+
+const quick = [
+  { label: 'Arv og testament', slug: 'arverett' },
+  { label: 'Samlivsbrudd', slug: 'familierett' },
+  { label: 'Bolig og mangler', slug: 'boligrett' },
+  { label: 'Jobb og oppsigelse', slug: 'arbeidsrett' },
+  { label: 'Personskade og NAV', slug: 'personskade-og-trygd' },
+  { label: 'Opphold og statsborgerskap', slug: 'utlendingsrett' },
+];
+const marquee = [...privatAreas.map((a) => a.title.replace(' og oppgjørsoppdrag', '')), ...bedriftAreas.slice(0, 3)];
+const firstOf = (g) => privatAreas.find((a) => a.group === g).slug;
+const reasons = [
+  { t: 'Fornøyde kunder', d: 'Kundene våre er det viktigste, og først når du er fornøyd har vi gjort en god jobb. At klientene er fornøyd, viser våre gode tilbakemeldinger.' },
+  { t: 'Kompetente advokater', d: 'Advokatene våre er faglig dyktige, og spesialiserte innen ett eller flere rettsområder. Dersom dialogen med motparten har låst seg, vurderer vi hvordan du på best mulig måte kan gå fram for å oppnå det resultatet du ønsker.' },
+  { t: 'Rabatterte priser', d: 'Våre priser er slik at folk med vanlig økonomi skal ha råd til å bruke advokat. Vi samarbeider med flere fagforbund, forsikringsselskaper, banker, boligbyggelag og pasientforeninger, og tilbyr rabatterte priser til deres kunder og medlemmer.', link: true },
+  { t: 'Advokat dekket av forsikring', d: 'Privatpersoner har i mange typer saker mulighet til å få dekket mesteparten av kostnaden til advokat fra sitt forsikringsselskap. Vi søker om rettshjelpsdekning for deg i saker der dette er aktuelt.' },
+];
+---
+<Layout title="Advokatfirmaet Legalis AS – advokat for hele Norge">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow reveal">Advokatfirmaet Legalis · Oslo</span>
+        <h1 class="h-xl reveal">Vi sørger for at hele Norge har tilgang til en <em class="serif-em">god advokat</em>.</h1>
+        <p class="lead reveal">Juridisk hjelp for privatpersoner og bedrifter – med priser som gjør det mulig for folk med vanlig økonomi å bruke advokat.</p>
+        <div class="hero__ctas reveal">
+          <a class="btn" href="#kontakt">Kontakt oss <Arrow /></a>
+          <a class="btn btn--ghost">Finn advokat</a>
+        </div>
+        <div class="hero__quick reveal">
+          <p>Hva gjelder saken din?</p>
+          <ul>
+            {quick.map((q) => <li><a href={`/kompetanse/privat#${q.slug}`}>{q.label}</a></li>)}
+            <li><a href="/kompetanse/privat" class="is-all">Alle områder <Arrow /></a></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="hero__media reveal">
+        <img src="/img/fjell.jpg" alt="Norsk fjellandskap med elv i forgrunnen" width="1786" height="1007" fetchpriority="high" />
+        <figcaption>
+          <span><Isotipo class="cap-iso" /> Kontor i Oslo – klienter i hele landet</span>
+          <span class="hero__rating"><strong>4,9</strong> på Advokatguiden</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LOOP: rettsområder -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      {[0, 1].map(() => (
+        <div class="ticker__set">
+          {marquee.map((t) => (<><span>{t}</span><Isotipo class="ticker__iso" /></>))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- VEIER INN -->
+  <section class="section paths">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Kom i gang</span>
+        <h2 class="h-lg">Fire måter å få <em class="serif-em">hjelp</em> på</h2>
+        <p class="lead">Start der det passer deg – fra et gratis spørsmål i chatten til full advokatbistand.</p>
+      </div>
+      <div class="paths__grid">
+        <a class="path reveal" href="https://advokatchatten.no" target="_blank" rel="noopener">
+          <span class="path__n">01</span>
+          <span class="path__tag">Gratis</span>
+          <h3 class="h-sm">Advokatchatten</h3>
+          <p>Gratis juridisk bistand. Raske svar på dine spørsmål. Helt uforpliktende.</p>
+          <span class="path__go">Start chat <Arrow dir="up-right" /></span>
+        </a>
+        <a class="path reveal">
+          <span class="path__n">02</span>
+          <h3 class="h-sm">Møt våre advokater</h3>
+          <p>Les mer om advokatene i Legalis og om hva vi kan hjelpe deg med.</p>
+          <span class="path__go">Se advokatene <Arrow /></span>
+        </a>
+        <a class="path reveal" href="https://kontrakt.legalis.no" target="_blank" rel="noopener">
+          <span class="path__n">03</span>
+          <span class="path__tag">Fra kr 1 320</span>
+          <h3 class="h-sm">Juridiske dokumenter</h3>
+          <p>Prøv vår digitale løsning for å opprette fremtidsfullmakt, testament og samboerkontrakt.</p>
+          <span class="path__go">Lag dokument <Arrow dir="up-right" /></span>
+        </a>
+        <a class="path path--dark reveal" href="https://legalaitech.no" target="_blank" rel="noopener">
+          <Isotipo class="path__iso" />
+          <span class="path__n">04</span>
+          <h3 class="h-sm">Legal AI</h3>
+          <p>Prøv LegalAI – for rimeligere advokatbistand.</p>
+          <span class="path__go">Gå til Legal AI <Arrow dir="up-right" /></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVAT / BEDRIFT -->
+  <section class="section section--tight split">
+    <div class="wrap split__grid">
+      <article class="aud aud--privat reveal">
+        <div class="aud__head">
+          <span class="eyebrow">For privatpersoner</span>
+          <h2 class="h-md">Når livet tar en juridisk vending</h2>
+        </div>
+        <ul class="aud__list">
+          {privatGroups.map((g) => (
+            <li><a href={`/kompetanse/privat#${firstOf(g.id)}`}><span>{g.label}</span><small>{privatAreas.filter((a) => a.group === g.id).length}</small><Arrow /></a></li>
+          ))}
+        </ul>
+        <a class="btn" href="/kompetanse/privat">Se alle 16 rettsområder <Arrow /></a>
+      </article>
+      <article class="aud aud--bedrift reveal">
+        <Isotipo class="aud__iso" />
+        <div class="aud__head">
+          <span class="eyebrow eyebrow--light">For bedrifter</span>
+          <h2 class="h-md">Rådgivning som holder virksomheten i gang</h2>
+        </div>
+        <ul class="aud__tags">
+          {bedriftAreas.map((t) => <li><a>{t}</a></li>)}
+        </ul>
+        <a class="btn btn--light">Advokattjenester for bedrifter <Arrow /></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- HVORFOR -->
+  <section class="section why">
+    <div class="wrap why__grid">
+      <div class="why__side">
+        <div class="why__sticky">
+          <span class="eyebrow reveal">Derfor bør du velge oss</span>
+          <h2 class="h-lg reveal">Advokathjelp som er <em class="serif-em">god</em> – og til å <em class="serif-em">ha råd</em> til</h2>
+          <figure class="why__img reveal"><img src="/img/mote.jpg" alt="Advokater i Legalis i møte med klient" loading="lazy" width="1800" height="1200" /></figure>
+        </div>
+      </div>
+      <ol class="why__list">
+        {reasons.map((r, i) => (
+          <li class="why__item reveal">
+            <span class="why__n">0{i + 1}</span>
+            <div>
+              <h3 class="h-md">{r.t}</h3>
+              <p>{r.d}</p>
+              {r.link && <a class="link" href="/vare-priser-og-tjenester">Les mer om priser og vilkår <Arrow /></a>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FORSIKRING -->
+  <section class="ins">
+    <Isotipo class="ins__iso" />
+    <div class="wrap ins__grid section--tight">
+      <div class="reveal">
+        <span class="eyebrow">Rettshjelpsdekning</span>
+        <h2 class="h-lg">Forsikringen din kan dekke <em class="serif-em">mesteparten</em> av advokatregningen</h2>
+      </div>
+      <div class="ins__steps reveal">
+        <ol>
+          <li><span>1</span><div><h3>Ta kontakt</h3><p>Fortell oss kort om saken din – helt uforpliktende.</p></div></li>
+          <li><span>2</span><div><h3>Vi søker for deg</h3><p>Vi søker om rettshjelpsdekning i saker der dette er aktuelt.</p></div></li>
+          <li><span>3</span><div><h3>Du sparer kostnader</h3><p>Ofte dekkes store deler av advokatutgiftene gjennom forsikringer du allerede har.</p></div></li>
+        </ol>
+        <a class="link" href="/vare-priser-og-tjenester#dekning">Les mer om rettshjelpsdekning <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- OMTALER -->
+  <section class="section section--tight reviews">
+    <div class="wrap">
+      <div class="reviews__head reveal">
+        <span class="eyebrow">Kundeomtaler</span>
+        <p class="reviews__quote">«Først når du er fornøyd har vi gjort en god jobb.»</p>
+      </div>
+      <div class="reviews__grid">
+        <div class="rv reveal"><strong>100<small>%</small></strong><span>på Facebook</span></div>
+        <div class="rv reveal"><strong>4,6</strong><span>på Google</span></div>
+        <div class="rv reveal"><strong>4,9</strong><span>på Advokatguiden</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIKLER -->
+  <section class="section arts">
+    <div class="wrap">
+      <div class="arts__head reveal">
+        <div>
+          <span class="eyebrow">Siste artikler</span>
+          <h2 class="h-lg">Kunnskap fra <em class="serif-em">advokatene</em> våre</h2>
+        </div>
+        <a class="btn btn--ghost">Se flere artikler <Arrow /></a>
+      </div>
+      <div class="arts__grid">
+        {articles.map((a, i) => (
+          <a class="art reveal">
+            <div class="art__top"><span class="art__cat">{a.cat}</span><span class="art__n">0{i + 1}</span></div>
+            <h3 class="h-sm">{a.title}</h3>
+            <p>{a.text}</p>
+            <div class="art__by"><span class="art__av" aria-hidden="true">{a.author.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>{a.author}<Arrow /></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Layout>
+
+<style>
+  /* HERO */
+  .hero { padding-block: clamp(36px, 5vw, 72px) clamp(48px, 6vw, 88px); }
+  .hero__grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .hero__copy { display: grid; gap: 26px; }
+  .hero h1 { max-width: 13ch; }
+  .hero h1 em { color: var(--teal); }
+  .hero__ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero__ctas .btn--ghost { cursor: default; }
+  .hero__quick { margin-top: 10px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .hero__quick p { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 12px; }
+  .hero__quick ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero__quick a { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-family: var(--sans); font-size: 15px; color: var(--ink); text-decoration: none; transition: background .25s var(--ease), border-color .25s, color .25s; }
+  .hero__quick a:hover { background: var(--teal-800); border-color: var(--teal-800); color: #fff; }
+  .hero__quick a.is-all { background: transparent; border-color: transparent; color: var(--teal-800); }
+  .hero__quick a.is-all:hover { background: var(--mist-100); color: var(--ink); }
+  .hero__quick :global(.arr) { width: 15px; height: 15px; }
+  .hero__media { margin: 0; display: grid; gap: 14px; }
+  .hero__media img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: 62% 50%; border-radius: var(--radius-lg); }
+  .hero__media figcaption { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  .hero__media figcaption span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero__media :global(.cap-iso) { width: 9px; color: var(--teal); }
+  .hero__rating strong { color: var(--ink); font-weight: 600; }
+
+  /* TICKER (loop) */
+  .ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--paper); padding-block: 22px; }
+  .ticker__track { display: flex; width: max-content; animation: tick 70s linear infinite; }
+  .ticker:hover .ticker__track { animation-play-state: paused; }
+  .ticker__set { display: flex; align-items: center; gap: 34px; padding-right: 34px; }
+  .ticker__set span { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); color: var(--teal-800); white-space: nowrap; }
+  .ticker :global(.ticker__iso) { width: 11px; flex: none; color: var(--teal-400); }
+  @keyframes tick { to { transform: translateX(-50%); } }
+
+  /* SEKSJONSHODE */
+  .sec-head { display: grid; gap: 18px; max-width: 760px; margin-bottom: clamp(40px, 5vw, 64px); }
+
+  /* VEIER INN */
+  .paths__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .path { position: relative; overflow: hidden; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; min-height: 340px; padding: 28px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--line); text-decoration: none; transition: background .35s var(--ease), border-color .35s, transform .35s var(--ease); }
+  .path:not([href]) { cursor: default; }
+  .path h3 { align-self: end; margin-top: 40px; }
+  .path p { color: var(--muted); font-size: 16px; }
+  .path__n { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--teal-500); }
+  .path__tag { position: absolute; top: 24px; right: 24px; font-family: var(--sans); font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: var(--mist-100); color: var(--teal-800); }
+  .path__go { display: inline-flex; align-items: center; gap: 8px; font-family: var(--sans); font-weight: 500; font-size: 15.5px; color: var(--teal-800); padding-top: 16px; border-top: 1px solid var(--line); }
+  .path__go :global(.arr) { width: 16px; height: 16px; margin-left: auto; transition: transform .35s var(--ease); }
+  .path:hover { background: var(--paper); border-color: var(--teal-400); transform: translateY(-4px); }
+  .path:hover .path__go :global(.arr) { transform: translateX(4px); }
+  .path--dark { background: var(--teal-800); border-color: var(--teal-800); }
+  .path--dark h3 { color: #fff; } .path--dark p { color: var(--mist-100); } .path--dark .path__n { color: var(--teal-400); }
+  .path--dark .path__go { color: #fff; border-top-color: var(--line-dark); }
+  .path--dark:hover { background: var(--ink); border-color: var(--ink); }
+  .path :global(.path__iso) { position: absolute; right: 28px; top: 26px; width: 20px; color: var(--teal-400); transition: transform .5s var(--ease); }
+  .path--dark:hover :global(.path__iso) { transform: translateY(-4px); }
+
+  /* PRIVAT / BEDRIFT */
+  .split__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .aud { position: relative; overflow: hidden; display: grid; align-content: start; gap: 28px; padding: clamp(28px, 4vw, 52px); border-radius: var(--radius-lg); }
+  .aud__head { display: grid; gap: 14px; position: relative; }
+  .aud .btn { justify-self: start; position: relative; }
+  .aud--privat { background: var(--mist-100); }
+  .aud__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--mist); }
+  .aud__list a { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--mist); text-decoration: none; font-family: var(--sans); font-size: 19px; font-weight: 500; transition: padding .35s var(--ease); }
+  .aud__list small { font-size: 13px; color: var(--teal); background: #fff; border-radius: 999px; padding: 2px 9px; }
+  .aud__list :global(.arr) { width: 18px; height: 18px; color: var(--teal); opacity: .5; transition: transform .35s var(--ease), opacity .3s; }
+  .aud__list a:hover { padding-left: 10px; }
+  .aud__list a:hover :global(.arr) { opacity: 1; transform: translateX(3px); }
+  .aud--bedrift { background: var(--teal-800); color: #fff; }
+  .aud--bedrift h2 { color: #fff; }
+  .aud--bedrift .btn { cursor: default; }
+  .aud :global(.aud__iso) { position: absolute; right: 44px; bottom: 40px; width: 96px; color: var(--teal); opacity: .45; }
+  .aud__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; position: relative; }
+  .aud__tags a { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1px solid rgba(215,235,239,.28); font-family: var(--sans); font-size: 15.5px; color: var(--mist-100); cursor: default; transition: background .25s, color .25s, border-color .25s; }
+  .aud__tags a:hover { background: var(--mist); border-color: var(--mist); color: var(--ink); }
+
+  /* HVORFOR */
+  .why__grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 110px); }
+  .why__sticky { position: sticky; top: calc(var(--header-h) + 32px); display: grid; gap: 22px; }
+  .why h2 em { color: var(--teal); }
+  .why__img { margin: 12px 0 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 3; }
+  .why__img img { width: 100%; height: 100%; object-fit: cover; }
+  .why__list { list-style: none; margin: 0; padding: 0; }
+  .why__item { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding-block: 40px; border-top: 1px solid var(--line); }
+  .why__item:last-child { border-bottom: 1px solid var(--line); }
+  .why__n { font-family: var(--serif); font-style: italic; font-size: 30px; color: var(--teal-400); line-height: 1; }
+  .why__item div { display: grid; gap: 14px; justify-items: start; }
+  .why__item p { color: var(--muted); max-width: 54ch; }
+
+  /* FORSIKRING */
+  .ins { position: relative; overflow: hidden; background: var(--mist-100); }
+  .ins :global(.ins__iso) { position: absolute; left: 2%; bottom: -90px; width: clamp(200px, 22vw, 320px); color: var(--mist-200); }
+  .ins__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .ins h2 { margin-top: 18px; }
+  .ins h2 em { color: var(--teal); }
+  .ins__steps { display: grid; gap: 24px; justify-items: start; }
+  .ins__steps ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; width: 100%; }
+  .ins__steps li { display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: start; padding: 22px; background: #fff; border-radius: var(--radius); transition: transform .35s var(--ease); }
+  .ins__steps li:hover { transform: translateX(6px); }
+  .ins__steps li > span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-800); color: #fff; font-family: var(--sans); font-weight: 600; }
+  .ins__steps h3 { font-size: 19px; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .ins__steps p { color: var(--muted); font-size: 16px; }
+
+  /* OMTALER */
+  .reviews__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .reviews__quote { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 32px); color: var(--teal-800); max-width: 26ch; line-height: 1.3; }
+  .reviews__grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+  .rv { display: grid; gap: 6px; padding: 32px 0 8px; border-right: 1px solid var(--line); padding-left: 32px; }
+  .rv:first-child { padding-left: 0; } .rv:last-child { border-right: 0; }
+  .rv strong { font-family: var(--sans); font-weight: 500; font-size: clamp(64px, 9vw, 132px); letter-spacing: -0.05em; line-height: .95; }
+  .rv small { font-size: .45em; color: var(--teal); letter-spacing: 0; }
+  .rv span { font-family: var(--sans); font-size: 16px; color: var(--muted); }
+
+  /* ARTIKLER */
+  .arts { background: var(--white); padding-top: 0; }
+  .arts__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .arts__head > div { display: grid; gap: 18px; }
+  .arts__head .btn { cursor: default; }
+  .arts h2 em { color: var(--teal); }
+  .arts__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .art { display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; padding: 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: #fff; text-decoration: none; cursor: default; transition: border-color .3s, background .3s, transform .35s var(--ease); }
+  .art__top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+  .art__cat { font-family: var(--sans); font-size: 13px; font-weight: 500; padding: 5px 12px; border-radius: 999px; background: var(--mist-100); color: var(--teal-800); }
+  .art__n { font-family: var(--serif); font-style: italic; color: var(--teal-400); }
+  .art p { color: var(--muted); font-size: 16px; }
+  .art__by { display: flex; align-items: center; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); font-family: var(--sans); font-size: 14.5px; }
+  .art__av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-800); color: #fff; font-size: 12px; font-weight: 600; }
+  .art__by :global(.arr) { width: 16px; height: 16px; margin-left: auto; color: var(--teal); transition: transform .35s var(--ease); }
+  .art:hover { border-color: var(--teal-400); background: var(--paper); transform: translateY(-4px); }
+  .art:hover .art__by :global(.arr) { transform: translateX(4px); }
+
+  @media (max-width: 1100px) { .paths__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 960px) {
+    .hero__grid, .split__grid, .why__grid, .ins__grid { grid-template-columns: 1fr; }
+    .hero__media img { aspect-ratio: 16 / 11; }
+    .why__sticky { position: static; }
+    .arts__grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .paths__grid { grid-template-columns: 1fr; }
+    .path { min-height: 0; }
+    .reviews__grid { grid-template-columns: 1fr; }
+    .rv { padding-left: 0; border-right: 0; border-bottom: 1px solid var(--line); padding-bottom: 24px; }
+    .why__item { grid-template-columns: 1fr; }
+  }
+</style>
